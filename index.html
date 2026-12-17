@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Animal Games | Unleash the Fun!</title>
+<meta name="description" content="Party Animal Games: game shows and party games in VRChat. A division of Dooley Productions.">
+<meta property="og:title" content="Party Animal Games">
+<meta property="og:description" content="Game shows and party games in VRChat. Unleash the Fun!">
+<meta property="og:image" content="https://partyanimalgames.com/assets/logo.jpg">
+<meta property="og:url" content="https://partyanimalgames.com/">
+<meta name="theme-color" content="#1c2190">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Pacifico&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fad5a0;
+    --cream-light: #fdebcb;
+    --paper: #fff6e4;
+    --navy: #1c2190;
+    --navy-dark: #10146a;
+    --red: #d8340f;
+    --red-dark: #9e2208;
+    --gold: #f2b632;
+    --ink: #2a1a12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--cream); }
+  body {
+    min-height: 100vh;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 120% 60% at 50% 0%, var(--cream-light) 0%, var(--cream) 60%, #f3c88c 100%) var(--cream) no-repeat;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Header / logo ---------- */
+  header { padding: 24px 16px 0; }
+  .logo {
+    width: min(760px, 100%);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    /* Fade the logo's own cream background into the page so no box edge shows */
+    -webkit-mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 78%, transparent 100%);
+            mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 78%, transparent 100%);
+  }
+  .intro {
+    max-width: 560px;
+    margin: 4px auto 0;
+    padding: 0 16px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  /* ---------- Sections ---------- */
+  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 40px; }
+  section { margin-top: 36px; }
+  .section-title {
+    display: inline-block;
+    position: relative;
+    font-family: "Lilita One", sans-serif;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    letter-spacing: 2px;
+    color: var(--paper);
+    background: var(--red);
+    padding: 6px 34px 8px;
+    border: 4px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(-2deg);
+    margin-bottom: 26px;
+  }
+  .section-title::before, .section-title::after {
+    content: "\2726";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-55%);
+    color: var(--gold);
+    font-size: 1.6rem;
+    text-shadow: 0 0 6px rgba(242,182,50,.8);
+  }
+  .section-title::before { left: -38px; }
+  .section-title::after  { right: -38px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+  }
+
+  /* ---------- Vegas-sign cards ---------- */
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 18px 20px;
+    background: var(--navy);
+    color: var(--paper);
+    text-decoration: none;
+    border: 4px solid var(--ink);
+    border-radius: 22px 22px 22px 22px / 30px 30px 30px 30px;
+    box-shadow: 0 0 0 4px var(--paper) inset, 6px 6px 0 var(--ink);
+    position: relative;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  /* marquee bulbs along the top edge */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 9px; left: 20px; right: 20px;
+    height: 6px;
+    background: radial-gradient(circle, var(--gold) 0 2.5px, transparent 3px) 0 0 / 16px 6px repeat-x;
+    animation: bulbs 1.2s steps(2) infinite;
+  }
+  @keyframes bulbs { 50% { background-position: 8px 0; } }
+  .card:hover, .card:focus-visible {
+    transform: translate(-2px, -3px) rotate(-1deg);
+    box-shadow: 0 0 0 4px var(--paper) inset, 9px 10px 0 var(--ink);
+    outline: none;
+  }
+  .card:active { transform: translate(3px, 3px); box-shadow: 0 0 0 4px var(--paper) inset, 2px 2px 0 var(--ink); }
+  .card .icon { font-size: 2.2rem; margin-top: 6px; }
+  .card .name {
+    font-family: "Lilita One", sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    color: var(--cream-light);
+    text-shadow: 2px 2px 0 var(--red);
+  }
+  .card .desc { font-size: .98rem; font-weight: 600; opacity: .92; }
+  .card .btn {
+    margin-top: 4px;
+    font-family: "Lilita One", sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    background: var(--red);
+    color: var(--paper);
+    padding: 7px 22px 8px;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .card.group { background: var(--red); }
+  .card.group .name { text-shadow: 2px 2px 0 var(--navy-dark); }
+  .card.group .btn { background: var(--navy); }
+
+  /* placeholder state: remove the "soon" class once a real link is added */
+  .card.soon { cursor: default; }
+  .card.soon .btn { background: #7a6a5a; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 28px 16px 36px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  footer .script {
+    display: block;
+    font-family: "Pacifico", cursive;
+    font-size: 1.5rem;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  footer small { font-size: .9rem; opacity: .8; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card::before { animation: none; }
+    .card, .card:hover { transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <picture>
+    <source srcset="assets/logo.webp" type="image/webp">
+    <img class="logo" src="assets/logo.jpg" width="1200" height="800"
+         alt="Party Animal Games, a division of Dooley Productions. Unleash the Fun!">
+  </picture>
+  <p class="intro">Game shows, party games and good times in VRChat. Grab your friends and jump in!</p>
+</header>
+
+<main>
+
+  <!-- =====================================================
+       WORLDS
+       To add a real world: replace href="#" with the world URL,
+       change the name and description, and remove " soon"
+       from the class (class="card soon" -> class="card").
+       ===================================================== -->
+  <section id="worlds">
+    <h2 class="section-title">OUR WORLDS</h2>
+    <div class="grid">
+
+      <a class="card soon" href="#" aria-disabled="true">
+        <span class="icon" aria-hidden="true">🎲</span>
+        <span class="name">World Name</span>
+        <span class="desc">Short description of this world.</span>
+        <span class="btn">Coming Soon</span>
+      </a>
+
+      <a class="card soon" href="#" aria-disabled="true">
+        <span class="icon" aria-hidden="true">🎤</span>
+        <span class="name">World Name</span>
+        <span class="desc">Short description of this world.</span>
+        <span class="btn">Coming Soon</span>
+      </a>
+
+      <a class="card soon" href="#" aria-disabled="true">
+        <span class="icon" aria-hidden="true">🏆</span>
+        <span class="name">World Name</span>
+        <span class="desc">Short description of this world.</span>
+        <span class="btn">Coming Soon</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- =====================================================
+       GROUPS
+       Same steps as worlds: real URL in href, then remove " soon".
+       ===================================================== -->
+  <section id="groups">
+    <h2 class="section-title">JOIN THE PARTY</h2>
+    <div class="grid">
+
+      <a class="card group soon" href="#" aria-disabled="true">
+        <span class="icon" aria-hidden="true">🐾</span>
+        <span class="name">Party Animal Games</span>
+        <span class="desc">Our VRChat group: events, game nights and news.</span>
+        <span class="btn">Coming Soon</span>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="script">Unleash the Fun!</span>
+  <small>© 2026 Party Animal Games · A division of Dooley Productions</small>
+</footer>
+
+<script>
+  // Placeholder cards ("soon") do nothing when tapped.
+  document.querySelectorAll('.card.soon').forEach(function (c) {
+    c.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+  // Real links open in a new tab.
+  document.querySelectorAll('.card:not(.soon)').forEach(function (c) {
+    c.target = '_blank';
+    c.rel = 'noopener';
+  });
+</script>
+</body>
+</html>
