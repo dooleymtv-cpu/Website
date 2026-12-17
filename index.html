@@ -152,10 +152,21 @@
   .card.group { background: var(--red); }
   .card.group .name { text-shadow: 2px 2px 0 var(--navy-dark); }
   .card.group .btn { background: var(--navy); }
+  .group-logo {
+    display: block;
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    border-radius: 16px;
+    padding: 14px 18px 10px;
+    margin-top: 10px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .group-logo img { display: block; width: min(220px, 55vw); height: auto; }
 
   /* placeholder state: remove the "soon" class once a real link is added */
   .card.soon { cursor: default; }
   .card.soon .btn { background: #7a6a5a; }
+  .card.group { max-width: 520px; margin: 0 auto; width: 100%; }
 
   /* ---------- Footer ---------- */
   footer {
@@ -201,25 +212,28 @@
     <h2 class="section-title">OUR WORLDS</h2>
     <div class="grid">
 
-      <a class="card soon" href="#" aria-disabled="true">
-        <span class="icon" aria-hidden="true">🎲</span>
-        <span class="name">World Name</span>
-        <span class="desc">Short description of this world.</span>
-        <span class="btn">Coming Soon</span>
+      <a class="card" href="https://vrchat.com/home/world/wrld_73e14bad-75ff-447e-a963-6aba06dc909f">
+        <span class="icon" aria-hidden="true">🐺</span>
+        <span class="name">Werewolves of Ravenmoor</span>
+        <span class="desc">Trust no one. Find the werewolves before the village falls.</span>
+        <span class="btn">Play Now</span>
       </a>
 
-      <a class="card soon" href="#" aria-disabled="true">
-        <span class="icon" aria-hidden="true">🎤</span>
-        <span class="name">World Name</span>
-        <span class="desc">Short description of this world.</span>
-        <span class="btn">Coming Soon</span>
+      <a class="card" href="https://vrchat.com/home/world/wrld_34a73efb-b750-4b24-99d7-743f510a01af">
+        <span class="icon" aria-hidden="true">🔗</span>
+        <span class="name">Chain Link</span>
+        <span class="desc">Link word to word and keep the chain alive.</span>
+        <span class="btn">Play Now</span>
       </a>
 
+      <!-- Word On The Street: when it goes live, change href="#" to
+           https://vrchat.com/home/world/wrld_056ccd91-2c5f-47ad-805c-dd2261712ae0
+           remove " soon" from the class, and change the button to Play Now -->
       <a class="card soon" href="#" aria-disabled="true">
-        <span class="icon" aria-hidden="true">🏆</span>
-        <span class="name">World Name</span>
-        <span class="desc">Short description of this world.</span>
-        <span class="btn">Coming Soon</span>
+        <span class="icon" aria-hidden="true">🗣️</span>
+        <span class="name">Word On The Street</span>
+        <span class="desc">Think fast, talk faster. The word game hits the streets tonight!</span>
+        <span class="btn">Coming Tonight</span>
       </a>
 
     </div>
@@ -233,11 +247,16 @@
     <h2 class="section-title">JOIN THE PARTY</h2>
     <div class="grid">
 
-      <a class="card group soon" href="#" aria-disabled="true">
-        <span class="icon" aria-hidden="true">🐾</span>
-        <span class="name">Party Animal Games</span>
+      <a class="card group" href="https://vrchat.com/home/group/grp_0b63ca6c-2527-40db-904b-3a6395045a4c">
+        <span class="group-logo">
+          <picture>
+            <source srcset="assets/gameshow-mafia.webp" type="image/webp">
+            <img src="assets/gameshow-mafia.png" width="462" height="520" alt="The Gameshow Mafia logo">
+          </picture>
+        </span>
+        <span class="name">The Gameshow Mafia</span>
         <span class="desc">Our VRChat group: events, game nights and news.</span>
-        <span class="btn">Coming Soon</span>
+        <span class="btn">Join the Group</span>
       </a>
 
     </div>
