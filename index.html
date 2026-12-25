@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Party Animal Games | Unleash the Fun!</title>
-<meta name="description" content="Party Animal Games: game shows and party games in VRChat. A division of Dooley Productions.">
+<meta name="description" content="Party Animal Games: game shows, word games, card halls and party games in VRChat.">
 <meta property="og:title" content="Party Animal Games">
-<meta property="og:description" content="Game shows and party games in VRChat. Unleash the Fun!">
+<meta property="og:description" content="Game shows, word games, card halls and party games in VRChat. Unleash the Fun!">
 <meta property="og:image" content="https://partyanimalgames.com/assets/logo.jpg">
 <meta property="og:url" content="https://partyanimalgames.com/">
 <meta name="theme-color" content="#1c2190">
@@ -46,7 +46,6 @@
     height: auto;
     display: block;
     margin: 0 auto;
-    /* Fade the logo's own cream background into the page so no box edge shows */
     -webkit-mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 78%, transparent 100%);
             mask-image: radial-gradient(ellipse 58% 58% at 50% 50%, #000 78%, transparent 100%);
   }
@@ -59,9 +58,10 @@
     color: var(--navy);
   }
 
-  /* ---------- Sections ---------- */
-  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 40px; }
-  section { margin-top: 36px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+  section { margin-top: 40px; }
+
+  /* ---------- Section banners ---------- */
   .section-title {
     display: inline-block;
     position: relative;
@@ -89,56 +89,75 @@
   .section-title::before { left: -38px; }
   .section-title::after  { right: -38px; }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
-  }
-
-  /* ---------- Vegas-sign cards ---------- */
-  .card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 22px 18px 20px;
-    background: var(--navy);
-    color: var(--paper);
-    text-decoration: none;
-    border: 4px solid var(--ink);
-    border-radius: 22px 22px 22px 22px / 30px 30px 30px 30px;
-    box-shadow: 0 0 0 4px var(--paper) inset, 6px 6px 0 var(--ink);
-    position: relative;
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  /* marquee bulbs along the top edge */
-  .card::before {
+  /* marquee bulbs, shared */
+  .bulbs::before {
     content: "";
     position: absolute;
     top: 9px; left: 20px; right: 20px;
     height: 6px;
     background: radial-gradient(circle, var(--gold) 0 2.5px, transparent 3px) 0 0 / 16px 6px repeat-x;
     animation: bulbs 1.2s steps(2) infinite;
+    z-index: 2;
   }
   @keyframes bulbs { 50% { background-position: 8px 0; } }
-  .card:hover, .card:focus-visible {
-    transform: translate(-2px, -3px) rotate(-1deg);
-    box-shadow: 0 0 0 4px var(--paper) inset, 9px 10px 0 var(--ink);
+
+  /* ---------- Just Premiered ---------- */
+  .featured {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--navy);
+    color: var(--paper);
+    text-decoration: none;
+    border: 4px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 0 0 0 4px var(--paper) inset, 7px 7px 0 var(--ink);
+    position: relative;
+    overflow: hidden;
+    padding: 26px 20px 22px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .featured:hover, .featured:focus-visible {
+    transform: translate(-2px, -3px);
+    box-shadow: 0 0 0 4px var(--paper) inset, 10px 11px 0 var(--ink);
     outline: none;
   }
-  .card:active { transform: translate(3px, 3px); box-shadow: 0 0 0 4px var(--paper) inset, 2px 2px 0 var(--ink); }
-  .card .icon { font-size: 2.2rem; margin-top: 6px; }
-  .card .name {
+  .featured .ribbon {
+    justify-self: center;
     font-family: "Lilita One", sans-serif;
-    font-size: 1.6rem;
-    letter-spacing: 1px;
-    line-height: 1.1;
-    color: var(--cream-light);
-    text-shadow: 2px 2px 0 var(--red);
+    font-size: 1.05rem;
+    letter-spacing: 3px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 4px 18px 5px;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+    margin: 6px 0 16px;
   }
-  .card .desc { font-size: .98rem; font-weight: 600; opacity: .92; }
-  .card .btn {
-    margin-top: 4px;
+  .featured picture { display: block; }
+  .featured .thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border: 4px solid var(--ink);
+    border-radius: 14px;
+    background: var(--navy-dark);
+  }
+  .featured .body { padding: 16px 4px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .featured .name {
+    font-family: "Lilita One", sans-serif;
+    font-size: clamp(1.7rem, 6vw, 2.4rem);
+    line-height: 1.05;
+    color: var(--cream-light);
+    text-shadow: 3px 3px 0 var(--red);
+  }
+  .featured .desc { font-size: 1.05rem; font-weight: 600; line-height: 1.45; max-width: 520px; }
+  .btn {
+    display: inline-block;
     font-family: "Lilita One", sans-serif;
     font-size: 1.1rem;
     letter-spacing: 1px;
@@ -149,31 +168,114 @@
     border-radius: 999px;
     box-shadow: 3px 3px 0 var(--ink);
   }
-  .card.group { background: var(--red); }
-  .card.group .name { text-shadow: 2px 2px 0 var(--navy-dark); }
-  .card.group .btn { background: var(--navy); }
-  .group-logo {
-    display: block;
-    background: var(--paper);
+  @media (min-width: 760px) {
+    .featured { grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: 24px; padding: 30px 28px 26px; text-align: left; }
+    .featured .ribbon { grid-column: 1 / -1; }
+    .featured .body { align-items: flex-start; padding: 0; }
+  }
+
+  /* ---------- World grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 18px;
+  }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; } }
+
+  .world {
+    display: flex;
+    flex-direction: column;
+    background: var(--navy);
+    color: var(--paper);
+    text-decoration: none;
     border: 4px solid var(--ink);
     border-radius: 16px;
-    padding: 14px 18px 10px;
-    margin-top: 10px;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .group-logo img { display: block; width: min(220px, 55vw); height: auto; }
+  .world:hover, .world:focus-visible {
+    transform: translate(-2px, -3px) rotate(-1deg);
+    box-shadow: 8px 9px 0 var(--ink);
+    outline: none;
+  }
+  .world:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .world .thumb-wrap {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--red), var(--navy-dark));
+    border-bottom: 4px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .world .thumb-wrap .fallback {
+    font-family: "Lilita One", sans-serif;
+    font-size: 1.3rem;
+    padding: 10px;
+    color: var(--cream-light);
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+  .world img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .world .info { padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .world .name {
+    font-family: "Lilita One", sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    color: var(--cream-light);
+    text-shadow: 2px 2px 0 var(--red);
+  }
+  .world .desc { font-size: .86rem; font-weight: 600; line-height: 1.35; opacity: .92; }
+  @media (min-width: 760px) {
+    .world .name { font-size: 1.35rem; }
+    .world .desc { font-size: .95rem; }
+    .world .info { padding: 12px 14px 16px; }
+  }
 
-  /* placeholder state: remove the "soon" class once a real link is added */
-  .card.soon { cursor: default; }
-  .card.soon .btn { background: #7a6a5a; }
-  .card.group { max-width: 520px; margin: 0 auto; width: 100%; }
+  /* ---------- Group card ---------- */
+  .group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 26px 18px 22px;
+    background: var(--red);
+    color: var(--paper);
+    text-decoration: none;
+    border: 4px solid var(--ink);
+    border-radius: 22px / 30px;
+    box-shadow: 0 0 0 4px var(--paper) inset, 6px 6px 0 var(--ink);
+    position: relative;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .group:hover, .group:focus-visible {
+    transform: translate(-2px, -3px) rotate(-1deg);
+    box-shadow: 0 0 0 4px var(--paper) inset, 9px 10px 0 var(--ink);
+    outline: none;
+  }
+  .group .badge {
+    display: block;
+    width: min(300px, 78vw);
+    margin-top: 10px;
+    filter: drop-shadow(5px 5px 0 var(--ink));
+  }
+  .group .badge img { display: block; width: 100%; height: auto; }
+  .group .name {
+    font-family: "Lilita One", sans-serif;
+    font-size: 1.7rem;
+    color: var(--cream-light);
+    text-shadow: 2px 2px 0 var(--navy-dark);
+  }
+  .group .desc { font-size: .98rem; font-weight: 600; }
+  .group .btn { background: var(--navy); }
 
   /* ---------- Footer ---------- */
-  footer {
-    padding: 28px 16px 36px;
-    font-weight: 800;
-    color: var(--navy);
-  }
+  footer { padding: 28px 16px 36px; font-weight: 800; color: var(--navy); }
   footer .script {
     display: block;
     font-family: "Pacifico", cursive;
@@ -184,8 +286,9 @@
   footer small { font-size: .9rem; opacity: .8; }
 
   @media (prefers-reduced-motion: reduce) {
-    .card::before { animation: none; }
-    .card, .card:hover { transition: none; transform: none; }
+    .bulbs::before { animation: none; }
+    .world, .featured, .group { transition: none; }
+    .world:hover, .featured:hover, .group:hover { transform: none; }
   }
 </style>
 </head>
@@ -195,89 +298,151 @@
   <picture>
     <source srcset="assets/logo.webp" type="image/webp">
     <img class="logo" src="assets/logo.jpg" width="1200" height="800"
-         alt="Party Animal Games, a division of Dooley Productions. Unleash the Fun!">
+         alt="Party Animal Games, in partnership with Dooley Productions. Unleash the Fun!">
   </picture>
-  <p class="intro">Game shows, party games and good times in VRChat. Grab your friends and jump in!</p>
+  <p class="intro">Game shows, word games, card halls and party nights in VRChat. Grab your friends and jump in!</p>
 </header>
 
 <main>
 
-  <!-- =====================================================
-       WORLDS
-       To add a real world: replace href="#" with the world URL,
-       change the name and description, and remove " soon"
-       from the class (class="card soon" -> class="card").
-       ===================================================== -->
-  <section id="worlds">
-    <h2 class="section-title">OUR WORLDS</h2>
-    <div class="grid">
-
-      <a class="card" href="https://vrchat.com/home/world/wrld_73e14bad-75ff-447e-a963-6aba06dc909f">
-        <span class="icon" aria-hidden="true">🐺</span>
-        <span class="name">Werewolves of Ravenmoor</span>
-        <span class="desc">Trust no one. Find the werewolves before the village falls.</span>
+  <!-- ================= JUST PREMIERED ================= -->
+  <section id="premiere">
+    <a class="featured bulbs" href="https://vrchat.com/home/world/wrld_01e1cfbd-e6c1-4156-835e-85514e1b3d15">
+      <span class="ribbon">★ JUST PREMIERED ★</span>
+      <picture>
+        <source srcset="assets/whose-world.webp" type="image/webp">
+        <img class="thumb" src="assets/whose-world.jpg" width="960" height="720" alt="Whose World Is It Anyway? stage with four stools">
+      </picture>
+      <span class="body">
+        <span class="name">Whose World Is It Anyway?</span>
+        <span class="desc">The stage is set and the stools are waiting.<br>
+          Quick wits, wild scenes and absolutely no script.<br>
+          Take the spotlight with friends or cheer from the audience.</span>
         <span class="btn">Play Now</span>
-      </a>
-
-      <a class="card" href="https://vrchat.com/home/world/wrld_34a73efb-b750-4b24-99d7-743f510a01af">
-        <span class="icon" aria-hidden="true">🔗</span>
-        <span class="name">Chain Link</span>
-        <span class="desc">Link word to word and keep the chain alive.</span>
-        <span class="btn">Play Now</span>
-      </a>
-
-      <!-- Word On The Street: when it goes live, change href="#" to
-           https://vrchat.com/home/world/wrld_056ccd91-2c5f-47ad-805c-dd2261712ae0
-           remove " soon" from the class, and change the button to Play Now -->
-      <a class="card soon" href="#" aria-disabled="true">
-        <span class="icon" aria-hidden="true">🗣️</span>
-        <span class="name">Word On The Street</span>
-        <span class="desc">Think fast, talk faster. The word game hits the streets tonight!</span>
-        <span class="btn">Coming Tonight</span>
-      </a>
-
-    </div>
+      </span>
+    </a>
   </section>
 
-  <!-- =====================================================
-       GROUPS
-       Same steps as worlds: real URL in href, then remove " soon".
-       ===================================================== -->
+  <!-- ================= ALL WORLDS =================
+       Cards are built from the WORLDS list in the script at the bottom.
+       If a thumbnail fails to load, the card shows the world name on a colored panel. -->
+  <section id="worlds">
+    <h2 class="section-title">OUR WORLDS</h2>
+    <div class="grid" id="world-grid"></div>
+  </section>
+
+  <!-- ================= GROUP ================= -->
   <section id="groups">
     <h2 class="section-title">JOIN THE PARTY</h2>
-    <div class="grid">
-
-      <a class="card group" href="https://vrchat.com/home/group/grp_0b63ca6c-2527-40db-904b-3a6395045a4c">
-        <span class="group-logo">
-          <picture>
-            <source srcset="assets/gameshow-mafia.webp" type="image/webp">
-            <img src="assets/gameshow-mafia.png" width="462" height="520" alt="The Gameshow Mafia logo">
-          </picture>
-        </span>
-        <span class="name">The Gameshow Mafia</span>
-        <span class="desc">Our VRChat group: events, game nights and news.</span>
-        <span class="btn">Join the Group</span>
-      </a>
-
-    </div>
+    <a class="group bulbs" href="https://vrchat.com/home/group/grp_9e89a4f0-e2d2-4711-a0c6-067f999b58de">
+      <span class="badge">
+        <picture>
+          <source srcset="assets/pag-badge.webp" type="image/webp">
+          <img src="assets/pag-badge.png" width="434" height="440" alt="Party Animal Games cat badge">
+        </picture>
+      </span>
+      <span class="name">Party Animal Games</span>
+      <span class="desc">Our VRChat group: events, game nights and news.</span>
+      <span class="btn">Join the Group</span>
+    </a>
   </section>
 
 </main>
 
 <footer>
   <span class="script">Unleash the Fun!</span>
-  <small>© 2026 Party Animal Games · A division of Dooley Productions</small>
+  <small>© 2026 Party Animal Games</small>
 </footer>
 
 <script>
-  // Placeholder cards ("soon") do nothing when tapped.
-  document.querySelectorAll('.card.soon').forEach(function (c) {
-    c.addEventListener('click', function (e) { e.preventDefault(); });
+  // ===== WORLD LIST =====
+  // To add a world: copy one entry, change id, name, desc and thumb.
+  // thumb = the world's public preview image from VRChat ("" shows the name panel instead).
+  var F = "https://api.vrchat.cloud/api/1/file/";
+  var WORLDS = [
+    { id: "wrld_2b99735c-b15f-4254-83ac-188e504ea099", name: "25 Words To Win",
+      desc: "Use 25 words or fewer to get your team to guess the secret words before time runs out.",
+      thumb: F + "file_e0561c1c-6fef-42f6-a767-5e63470c1a9a/2/file" },
+    { id: "wrld_a58f5172-2c47-4a20-8bfe-e63d3d2baa64", name: "Artfully Vague",
+      desc: "Give a clue, hide your picture among the decoys, and bluff your way to 30 points.",
+      thumb: F + "file_1faf301d-a753-4a74-8115-f16a3c7b801e/5/file" },
+    { id: "wrld_1e09a7ad-d652-43bd-8b26-55e184fadd7c", name: "Canasta Hall",
+      desc: "Learn Canasta in a 1970s card lounge, then take on bots or friends.",
+      thumb: F + "file_9d669562-8ee4-435a-8889-ddcfdaa54d77/4/file" },
+    { id: "wrld_34a73efb-b750-4b24-99d7-743f510a01af", name: "Chain Link",
+      desc: "A word game show where you solve seven-word chains one letter at a time.",
+      thumb: F + "file_c8ba8a1b-1a94-4d8a-937a-62ea481f1b40/3/file" },
+    { id: "wrld_6170c1ef-f86f-4716-8bc9-36e14515d2bc", name: "Claim Jumpers",
+      desc: "Wild West gold rush: solve word puzzles to stake your claim and win the duels.",
+      thumb: F + "file_7b5906c8-a8da-41d9-80b5-9c50481f3bfc/1/file" },
+    { id: "wrld_504a624a-91b3-4416-94a9-77db944f13f6", name: "Euchre: Screw The Dealer",
+      desc: "Euchre with friends or bots in a 1940s card hall, with three house variants.",
+      thumb: F + "file_c807af2a-113b-47e6-b62e-423441465dbe/4/file" },
+    { id: "wrld_c89297fb-cd07-4ba6-92d9-c3758f4d6f4d", name: "Match Game VRC",
+      desc: "Fill in the blank and score by matching the celebrity panel.",
+      thumb: F + "file_3a640448-9668-4d8a-ae64-d9bf54d442e1/2/file" },
+    { id: "wrld_d2b643bb-a939-4f03-8ca0-8ae073530b60", name: "Tile & Error: A Giant Word Game",
+      desc: "Build words on a floor-sized board in a glass garden. Up to 16 players.",
+      thumb: F + "file_f872c66b-b7c7-4044-a785-83457462107d/1/file" },
+    { id: "wrld_fcc5e23d-55a1-408c-9b6e-9a6b7e1bd5ac", name: "Warehouse MMD Dance Club and Karaoke",
+      desc: "Neon dance club with MMD routines, karaoke and an arcade. Come for the music, stay for the party.",
+      thumb: F + "file_784185db-2427-4e5e-8425-f96292f48645/5/file" },
+    { id: "wrld_73e14bad-75ff-447e-a963-6aba06dc909f", name: "Werewolves of Ravenmoor",
+      desc: "Social deduction for 5 to 15 players, with secret roles and a narrator that runs itself.",
+      thumb: F + "file_9952dfd8-0ed4-4395-8af8-4c3a5ef88f4b/6/file" },
+    { id: "wrld_36b0e5e9-6750-4100-a2bf-19473a8235d4", name: "Word Heist",
+      desc: "Build words, steal your rivals' words and guard your own in a mob-run TV studio.",
+      thumb: F + "file_c5349100-ed67-4bce-aa52-577100b3206d/4/file" },
+    { id: "wrld_056ccd91-2c5f-47ad-805c-dd2261712ae0", name: "Word On The Street",
+      desc: "Think fast, talk faster. The word game hits the streets.",
+      thumb: "" }
+  ];
+
+  var grid = document.getElementById("world-grid");
+  WORLDS.forEach(function (w) {
+    var a = document.createElement("a");
+    a.className = "world";
+    a.href = "https://vrchat.com/home/world/" + w.id;
+    a.target = "_blank";
+    a.rel = "noopener";
+
+    var tw = document.createElement("span");
+    tw.className = "thumb-wrap";
+    var fb = document.createElement("span");
+    fb.className = "fallback";
+    fb.textContent = w.name;
+    tw.appendChild(fb);
+    if (w.thumb) {
+      var img = document.createElement("img");
+      img.src = w.thumb;
+      img.alt = w.name + " world thumbnail";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = function () { img.remove(); };
+      tw.appendChild(img);
+    }
+
+    var info = document.createElement("span");
+    info.className = "info";
+    var n = document.createElement("span");
+    n.className = "name";
+    n.textContent = w.name;
+    var d = document.createElement("span");
+    d.className = "desc";
+    d.textContent = w.desc;
+    info.appendChild(n);
+    info.appendChild(d);
+
+    a.appendChild(tw);
+    a.appendChild(info);
+    grid.appendChild(a);
   });
-  // Real links open in a new tab.
-  document.querySelectorAll('.card:not(.soon)').forEach(function (c) {
-    c.target = '_blank';
-    c.rel = 'noopener';
+
+  // Featured and group cards open in a new tab too.
+  document.querySelectorAll(".featured, .group").forEach(function (c) {
+    c.target = "_blank";
+    c.rel = "noopener";
   });
 </script>
 </body>
